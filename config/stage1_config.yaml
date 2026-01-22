@@ -1,0 +1,55 @@
+data:
+  dataset: NYC
+  traj_path_train: data/processed/nyc/nyc_train_trajs.csv
+  traj_path_test: data/processed/nyc/nyc_test_trajs.csv
+  traj_path_full: data/processed/nyc/nyc_trajs_full.csv
+  interval: 60
+  duration: 10080
+  traj_length: 168
+  padding: replicate
+  uniform_dequantization: false
+  gaussian_dequantization: false
+  num_workers: 4
+
+model:
+  type: simple
+  attr_dim: 8
+  guidance_scale: 3
+  in_channels: 3
+  out_ch: 3
+  ch: 128
+  ch_mult:
+    - 1
+    - 2
+    - 2
+    - 2
+  num_res_blocks: 2
+  attn_resolutions:
+    - 16
+  dropout: 0.1
+  var_type: fixedlarge
+  ema_rate: 0.9999
+  ema: true
+  resamp_with_conv: true
+  predict: noise
+  # Loss parameters
+  length_loss: 0.1
+  delta_loss: 0.1
+  main_loss: 0.8
+
+diffusion:
+  beta_start: 0.0001
+  beta_end: 0.02
+  num_diffusion_timesteps: 1000
+
+training:
+  batch_size: 32
+  n_epochs: 500
+  learning_rate: 2e-4
+  test_freq: 10
+  saving_freq: 50
+
+testing:
+  batch_size: 8
+  num_batch: 50
+  timestamp: 50
